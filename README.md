@@ -86,9 +86,9 @@ Please also have a look at my other plugins:
 
 **What a game page can look like.** Nearly everything on it can be switched on, off, renamed, reordered and merged. Click a picture to see it in full size.
 
-**Rows with their slots and one Connections Row.** Every feature of the page is marked.
+**Rows merged, Connections in one row.** Every feature of the page is marked.
 
-<p><a href="images/screenshots/star-trek-hidden-evil-annotated.jpg"><img src="images/screenshots/star-trek-hidden-evil-annotated.jpg" alt="A game page with every feature marked, slots and Connections merged in shared rows" width="900"></a></p>
+<p><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="A game page with every feature marked, rows merged and Connections in one row" width="900"></a></p>
 
 **The same page with every slot and every Connections group as a row of its own,** without dividers. Display, Row Order and the Connections settings decide which of the two you get.
 
@@ -962,12 +962,29 @@ Other versions may work but are not tested and could lead to unexpected behavior
 
 Pages of single games. Click a picture to see it in full size.
 
-<table>
-<tr><td width="50%" valign="top"><a href="images/screenshots/red-dead-redemption-case-open.jpg"><img src="images/screenshots/red-dead-redemption-case-open.jpg" alt="Three.js Case, opened, with its disc" width="440"></a><br>Three.js Case, opened, with its disc</td><td width="50%" valign="top"><a href="images/screenshots/assassins-creed-iii-case-turned.jpg"><img src="images/screenshots/assassins-creed-iii-case-turned.jpg" alt="Three.js Case turned, with CharacterArt" width="440"></a><br>Three.js Case turned, with CharacterArt</td></tr>
-<tr><td width="50%" valign="top"><a href="images/screenshots/tomb-raider-iv-vi-remastered.jpg"><img src="images/screenshots/tomb-raider-iv-vi-remastered.jpg" alt="CharacterArt on the game page" width="440"></a><br>CharacterArt on the game page</td><td width="50%" valign="top"><a href="images/screenshots/the-last-of-us.jpg"><img src="images/screenshots/the-last-of-us.jpg" alt="Version dropdown and cast with their pictures" width="440"></a><br>Version dropdown and cast with their pictures</td></tr>
-<tr><td width="50%" valign="top"><a href="images/screenshots/deus-ex-game-of-the-year.jpg"><img src="images/screenshots/deus-ex-game-of-the-year.jpg" alt="Extras with their slots" width="440"></a><br>Extras with their slots</td><td width="50%" valign="top"><a href="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg"><img src="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg" alt="The soundtrack, opened into its tracks" width="440"></a><br>The soundtrack, opened into its tracks</td></tr>
-<tr><td width="50%" valign="top"><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="Every feature of a game page marked" width="440"></a><br>Every feature of a game page marked</td><td width="50%"></td></tr>
-</table>
+**Three.js Case, opened, with its disc**
+
+<p><a href="images/screenshots/red-dead-redemption-case-open.jpg"><img src="images/screenshots/red-dead-redemption-case-open.jpg" alt="Three.js Case, opened, with its disc" width="900"></a></p>
+
+**Three.js Case turned, with CharacterArt**
+
+<p><a href="images/screenshots/assassins-creed-iii-case-turned.jpg"><img src="images/screenshots/assassins-creed-iii-case-turned.jpg" alt="Three.js Case turned, with CharacterArt" width="900"></a></p>
+
+**CharacterArt on the game page**
+
+<p><a href="images/screenshots/tomb-raider-iv-vi-remastered.jpg"><img src="images/screenshots/tomb-raider-iv-vi-remastered.jpg" alt="CharacterArt on the game page" width="900"></a></p>
+
+**Version dropdown and cast with their pictures**
+
+<p><a href="images/screenshots/the-last-of-us.jpg"><img src="images/screenshots/the-last-of-us.jpg" alt="Version dropdown and cast with their pictures" width="900"></a></p>
+
+**Extras with their slots**
+
+<p><a href="images/screenshots/deus-ex-game-of-the-year.jpg"><img src="images/screenshots/deus-ex-game-of-the-year.jpg" alt="Extras with their slots" width="900"></a></p>
+
+**The soundtrack, opened into its tracks**
+
+<p><a href="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg"><img src="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg" alt="The soundtrack, opened into its tracks" width="900"></a></p>
 
 ---
 
