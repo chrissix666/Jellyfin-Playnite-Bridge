@@ -74,12 +74,25 @@ Please also have a look at my other plugins:
 - [Settings Not Applying?](#settings-not-applying)
 - [Limits](#limits)
 - [Developed For & Tested On](#developed-for--tested-on)
+- [Gallery](#gallery)
 - [Credits](#credits)
 - [License](#license)
 
 ---
 
 **Playnite Bridge shows your Playnite library in Jellyfin. Every game from every store, as a poster tile in a library of its own, with a detail page, versions, extras, theme music and a start button, and without adding a single entry to Jellyfin's database.**
+
+---
+
+**What a game page can look like.** Nearly everything on it can be switched on, off, renamed, reordered and merged. Click a picture to see it in full size.
+
+**Rows with their slots and one Connections Row.** Every feature of the page is marked.
+
+<p><a href="images/screenshots/star-trek-hidden-evil-annotated.jpg"><img src="images/screenshots/star-trek-hidden-evil-annotated.jpg" alt="A game page with every feature marked, slots and Connections merged in shared rows" width="900"></a></p>
+
+**The same page with every slot and every Connections group as a row of its own,** without dividers. Display, Row Order and the Connections settings decide which of the two you get.
+
+<p><a href="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg"><img src="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg" alt="The same game page with every slot and every Connections group as a row of its own" width="900"></a></p>
 
 ---
 
@@ -271,6 +284,10 @@ How the games look in the library.
 ### Versions and Grouping
 
 The same game from several stores becomes one tile. Open it, and a dropdown offers every version.
+
+**Marker Kind** side by side, three columns of the same library: Off, Icons and Number.
+
+<p><a href="images/screenshots/library-marker-kinds.jpg"><img src="images/screenshots/library-marker-kinds.jpg" alt="The library with Marker Kind Off, Icons and Number in three columns" width="900"></a></p>
 
 **Settings**
 
@@ -938,6 +955,19 @@ If that happens: open your browser's DevTools (right-click anywhere, **Inspect**
 - Windows 11
 
 Other versions may work but are not tested and could lead to unexpected behavior.
+
+---
+
+## Gallery
+
+Pages of single games. Click a picture to see it in full size.
+
+<table>
+<tr><td width="50%" valign="top"><a href="images/screenshots/red-dead-redemption-case-open.jpg"><img src="images/screenshots/red-dead-redemption-case-open.jpg" alt="Three.js Case, opened, with its disc" width="440"></a><br>Three.js Case, opened, with its disc</td><td width="50%" valign="top"><a href="images/screenshots/assassins-creed-iii-case-turned.jpg"><img src="images/screenshots/assassins-creed-iii-case-turned.jpg" alt="Three.js Case turned, with CharacterArt" width="440"></a><br>Three.js Case turned, with CharacterArt</td></tr>
+<tr><td width="50%" valign="top"><a href="images/screenshots/tomb-raider-iv-vi-remastered.jpg"><img src="images/screenshots/tomb-raider-iv-vi-remastered.jpg" alt="CharacterArt on the game page" width="440"></a><br>CharacterArt on the game page</td><td width="50%" valign="top"><a href="images/screenshots/the-last-of-us.jpg"><img src="images/screenshots/the-last-of-us.jpg" alt="Version dropdown and cast with their pictures" width="440"></a><br>Version dropdown and cast with their pictures</td></tr>
+<tr><td width="50%" valign="top"><a href="images/screenshots/deus-ex-game-of-the-year.jpg"><img src="images/screenshots/deus-ex-game-of-the-year.jpg" alt="Extras with their slots" width="440"></a><br>Extras with their slots</td><td width="50%" valign="top"><a href="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg"><img src="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg" alt="The soundtrack, opened into its tracks" width="440"></a><br>The soundtrack, opened into its tracks</td></tr>
+<tr><td width="50%" valign="top"><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="Every feature of a game page marked" width="440"></a><br>Every feature of a game page marked</td><td width="50%"></td></tr>
+</table>
 
 ---
 
