@@ -20,6 +20,16 @@ My games live in [Playnite](https://playnite.link): Steam, GOG, Ubisoft, EA, Epi
 
 So I built Playnite Bridge. It reads Playnite's library and shows the games in a Jellyfin library of their own, and Jellyfin's database never gets a single game in it.
 
+Please also have a look at my other plugins:
+
+- [ArtworkPlus](https://github.com/chrissix666/Jellyfin-ArtworkPlus): shows the artwork Jellyfin leaves unused
+- [Cinema Project](https://github.com/chrissix666/Jellyfin-Cinema-Project): a virtual cinema environment based on three.js that gives your movies an ambient feel
+- [VideoOSD Tweaks and Candy](https://github.com/chrissix666/Jellyfin-VideoOSD-Tweaks-Candy): puts you in full control of the Jellyfin video player OSD
+- [Destroy](https://github.com/chrissix666/Jellyfin-Destroy): turns the Jellyfin page you are looking at into a game level
+- [VisoMaster Bridge](https://github.com/chrissix666/Jellyfin-VisoMaster-Bridge): swaps faces in the film you are watching, with [VisoMaster Fusion](https://github.com/VisoMasterFusion/VisoMaster-Fusion)
+- [Globe](https://github.com/chrissix666/Jellyfin-Globe): your Jellyfin libraries as a 3D globe
+- [Essentials](https://github.com/chrissix666/Jellyfin-Essentials): eight Jellyfin Web additions in one plugin
+
 ---
 
 # Jellyfin Playnite Bridge
@@ -70,7 +80,6 @@ So I built Playnite Bridge. It reads Playnite's library and shows the games in a
   - [Game Folders](#game-folders)
 - [Developed For & Tested On](#developed-for--tested-on)
 - [Gallery](#gallery)
-- [My other plugins](#my-other-plugins)
 - [Credits](#credits)
 - [License](#license)
 
@@ -1063,20 +1072,6 @@ Pages of single games. Click a picture to see it in full size.
 **The soundtrack, opened into its tracks**
 
 <p><a href="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg"><img src="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg" alt="The soundtrack, opened into its tracks" width="900"></a></p>
-
----
-
-## My other plugins
-
-Please also have a look at my other plugins:
-
-- [ArtworkPlus](https://github.com/chrissix666/Jellyfin-ArtworkPlus): shows the artwork Jellyfin leaves unused
-- [Cinema Project](https://github.com/chrissix666/Jellyfin-Cinema-Project): a virtual cinema environment based on three.js that gives your movies an ambient feel
-- [VideoOSD Tweaks and Candy](https://github.com/chrissix666/Jellyfin-VideoOSD-Tweaks-Candy): puts you in full control of the Jellyfin video player OSD
-- [Destroy](https://github.com/chrissix666/Jellyfin-Destroy): turns the Jellyfin page you are looking at into a game level
-- [VisoMaster Bridge](https://github.com/chrissix666/Jellyfin-VisoMaster-Bridge): swaps faces in the film you are watching, with [VisoMaster Fusion](https://github.com/VisoMasterFusion/VisoMaster-Fusion)
-- [Globe](https://github.com/chrissix666/Jellyfin-Globe): your Jellyfin libraries as a 3D globe
-- [Essentials](https://github.com/chrissix666/Jellyfin-Essentials): eight Jellyfin Web additions in one plugin
 
 ---
 
