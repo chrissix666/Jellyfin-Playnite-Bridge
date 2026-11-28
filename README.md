@@ -1040,14 +1040,6 @@ Other versions may work but are not tested and could lead to unexpected behavior
 
 Pages of single games. Click a picture to see it in full size.
 
-**Every feature of a game page marked (Half-Life 2, rows merged)**
-
-<p><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="A game page with every feature marked, rows merged and Connections in one row" width="900"></a></p>
-
-**Every slot and group as a row of its own (Star Trek: Hidden Evil)**
-
-<p><a href="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg"><img src="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg" alt="The same game page with every slot and every Connections group as a row of its own" width="900"></a></p>
-
 **Three.js Case, opened, with its disc**
 
 <p><a href="images/screenshots/red-dead-redemption-case-open.jpg"><img src="images/screenshots/red-dead-redemption-case-open.jpg" alt="Three.js Case, opened, with its disc" width="900"></a></p>
