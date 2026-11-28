@@ -2,9 +2,13 @@
 
 ---
 
-<img src="logo.png" width="100%">
+<img src="logo.png" alt="Playnite Bridge" width="100%">
 
 *Not affiliated with or endorsed by Jellyfin or Playnite.*
+
+---
+
+**Playnite Bridge shows your Playnite library in Jellyfin. Every game from every store, as a poster tile in a library of its own, with a detail page, versions, extras, theme music and a start button, and without adding a single entry to Jellyfin's database.**
 
 ---
 
@@ -16,26 +20,12 @@ My games live in [Playnite](https://playnite.link): Steam, GOG, Ubisoft, EA, Epi
 
 So I built Playnite Bridge. It reads Playnite's library and shows the games in a Jellyfin library of their own, and Jellyfin's database never gets a single game in it.
 
-Please also have a look at my other plugins:
-
-- [ArtworkPlus](https://github.com/chrissix666/Jellyfin-ArtworkPlus): shows the artwork Jellyfin leaves unused
-- [Cinema Project](https://github.com/chrissix666/Jellyfin-Cinema-Project): a virtual cinema environment based on three.js that gives your movies an ambient feel
-- [VideoOSD Tweaks and Candy](https://github.com/chrissix666/Jellyfin-VideoOSD-Tweaks-Candy): puts you in full control of the Jellyfin video player OSD
-- [Destroy](https://github.com/chrissix666/Jellyfin-Destroy): turns the Jellyfin page you are looking at into a game level
-- [VisoMaster Bridge](https://github.com/chrissix666/Jellyfin-VisoMaster-Bridge): swaps faces in the film you are watching, with [VisoMaster Fusion](https://github.com/VisoMasterFusion/VisoMaster-Fusion)
-- [Globe](https://github.com/chrissix666/Jellyfin-Globe): your Jellyfin libraries as a 3D globe
-- [Essentials](https://github.com/chrissix666/Jellyfin-Essentials): eight Jellyfin Web additions in one plugin
-
 ---
 
 # Jellyfin Playnite Bridge
 
 - [What This Is](#what-this-is)
 - [What This Is Not](#what-this-is-not)
-- [Under the Hood](#under-the-hood)
-  - [Architecture](#architecture)
-  - [The Copy of Playnite's Data](#the-copy-of-playnites-data)
-  - [Game Folders](#game-folders)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [First Setup](#first-setup)
@@ -72,31 +62,30 @@ Please also have a look at my other plugins:
 - [Parental Controls](#parental-controls)
 - [Settings Management](#settings-management)
 - [Settings Not Applying?](#settings-not-applying)
+- [Nothing shows up?](#nothing-shows-up)
 - [Limits](#limits)
+- [Under the Hood](#under-the-hood)
+  - [Architecture](#architecture)
+  - [The Copy of Playnite's Data](#the-copy-of-playnites-data)
+  - [Game Folders](#game-folders)
 - [Developed For & Tested On](#developed-for--tested-on)
 - [Gallery](#gallery)
+- [My other plugins](#my-other-plugins)
 - [Credits](#credits)
 - [License](#license)
 
----
-
-**Playnite Bridge shows your Playnite library in Jellyfin. Every game from every store, as a poster tile in a library of its own, with a detail page, versions, extras, theme music and a start button, and without adding a single entry to Jellyfin's database.**
 
 ---
 
 **What a game page can look like.** Nearly everything on it can be switched on, off, renamed, reordered and merged. Click a picture to see it in full size.
 
-### Consolidated
+<p><a href="images/screenshots/star-trek-hidden-evil-consolidated-vs-separated.jpg"><img src="images/screenshots/star-trek-hidden-evil-consolidated-vs-separated.jpg" alt="The same game page of Star Trek: Hidden Evil twice, side by side. Left, Consolidated: rows merged and one Connections row with dividers. Right, Separated: every slot and every Connections group as a row of its own, without dividers." width="900"></a></p>
 
-Rows merged, Connections in one row. Every feature of the page is marked.
+**Consolidated:** rows merged, Connections in one row, with dividers (optional). Every feature of the page is marked.
 
-<p><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="A game page with every feature marked, rows merged and Connections in one row" width="900"></a></p>
+**Separated:** every slot and every Connections group as a row of its own, without dividers.
 
-### Separated
-
-Every slot and every Connections group as a row of its own, without dividers. Display, Row Order and the Connections settings decide which of the two you get.
-
-<p><a href="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg"><img src="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg" alt="The same game page with every slot and every Connections group as a row of its own" width="900"></a></p>
+**Display** of each extras area, the Connections settings and **Show Dividers** decide which of the two you get. **Row Order** only sets the order of the rows.
 
 ---
 
@@ -104,7 +93,7 @@ Every slot and every Connections group as a row of its own, without dividers. Di
 
 A Jellyfin plugin that turns your [Playnite](https://playnite.link) library into a Jellyfin library. Pick a movies library, call it Games, and the games from Playnite appear in it like movies: poster tiles, Jellyfin's own tabs, sort, filters and paging, and a detail page.
 
-Playnite already knows all your games: Steam, Epic, GOG, EA, Ubisoft, Xbox, Battle.net, Amazon, Humble, itch.io, IndieGala, PlayStation, Rockstar, Riot, and every game you added by hand. Playnite Bridge reads that and presents it in Jellyfin, right next to your films and series.
+Playnite already knows all your games: Steam, Epic, GOG, EA, Ubisoft, Xbox, Battle.net, Amazon, Humble, itch.io, IndieGala, PlayStation, Rockstar, Riot, Bethesda, Twitch, and every game you added by hand. Playnite Bridge reads that and presents it in Jellyfin, right next to your films and series.
 
 The detail page shows what Playnite knows: description, release year, playtime, ratings, genres, developer, publisher, platform, features, install size, completion status and links. The same game from several stores is one tile, with a version dropdown and the store icons on the cover.
 
@@ -139,50 +128,19 @@ It does not change Playnite's data. Playnite's folder is only ever read.
 
 ---
 
-## Under the Hood
-
-### Architecture
-
-Playnite Bridge is a native Jellyfin plugin with three layers.
-
-The core is written in **C#** and runs server-side. It reads a copy of Playnite's database, answers Jellyfin's requests for the Games library with virtual entries (tiles, lists, filters, detail data, images), and stores all settings in the Jellyfin backend.
-
-On top of that, a **JavaScript** script draws everything the game pages add in the browser: the version dropdown, the version marker on the cover, the start buttons, the extras rows, the theme music and theme videos.
-
-The script is added to Jellyfin Web through the File Transformation plugin.
-
-### The Copy of Playnite's Data
-
-Playnite keeps its library in database files that Playnite itself has open while it runs. So Playnite Bridge does not read them in place. A **sync** copies the files it needs into the plugin's own data folder, and every request is answered from that copy.
-
-- A sync only runs while **Playnite is closed**. If Playnite is running, nothing is copied and the sync says so.
-- Exactly one copy exists. Every sync overwrites it.
-- The copy is not part of Jellyfin's backup. It can always be made again from Playnite.
-
-Games you add, change or remove in Playnite show up in Jellyfin after the next sync.
-
-### Game Folders
-
-Every game gets a folder of its own, made by Sync Metadata. It is named after the game's title and ends with a short number in square brackets, for example `Half-Life 2 [1a2b3c4d]`. That number is how the plugin finds the folder, so it must stay in the name. The title in front can change; the plugin finds the folder by the number.
-
-The folders are created in a folder named `Games` inside Jellyfin's metadata folder. The **Game Folder** setting changes where.
-
-Your own files go into the game's folder: artwork, extras, trailers, documents, screenshots, a soundtrack, theme music. Each game and each version has its own folder, so each is independent.
-
----
-
 ## Requirements
 
 - Jellyfin 10.10.7 or 12.0+
 - [Playnite](https://playnite.link) 10, installed on the **same PC** as the Jellyfin server. Playnite Bridge reads its database files from disk.
 - The [File Transformation Plugin](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation). Without it the server part works, but none of the game page additions reach the browser.
 - A **movies library** in Jellyfin for the games. It must hold no media of its own.
+- A **Windows** PC for the server. The Curator's shortcuts and the programs behind direct start are Windows features, see [Limits](#limits).
 
 Jellyfin must be allowed to read Playnite's folder. By default Playnite Bridge looks in `%AppData%\Playnite` of the Windows account that runs Jellyfin. If Jellyfin runs under another account than Playnite, for example as a service, enter Playnite's folder yourself under **Playnite Folder**, and make sure that account may read it. The folder must be a local path with a drive letter. Network paths are not accepted.
 
 Starting and installing games through the buttons also needs the server PC, see [Start Buttons](#start-buttons).
 
-Playnite Bridge runs in Jellyfin Web, in a desktop browser. See [Limits](#limits) for the rest.
+Playnite Bridge runs in Jellyfin Web. The game pages are made for a desktop browser, and the experimental layout of the Games Library Icon needs Chrome or Edge. A game can still be started from another device, see [Start Buttons](#start-buttons). See [Limits](#limits) for the rest.
 
 A word on Jellyfin versions: the plugin comes as two builds, 1.x for 10.10.7 and 2.x for 12.0+. It is one and the same source, and Jellyfin's plugin catalog automatically offers the one that matches your server. Versions in between (like 10.11) are untested.
 
@@ -190,7 +148,7 @@ A word on Jellyfin versions: the plugin comes as two builds, 1.x for 10.10.7 and
 
 ## Installation
 
-Requires the [File Transformation Plugin](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) to be installed first.
+Requires the [File Transformation Plugin](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) to be installed first. Like every plugin it needs a restart of Jellyfin before it works.
 
 **Via Plugin Catalog (recommended)**
 
@@ -210,7 +168,7 @@ https://raw.githubusercontent.com/chrissix666/Jellyfin-Playnite-Bridge/main/mani
 **Manual Installation**
 
 1. Download the latest release ZIP from the [Releases page](https://github.com/chrissix666/Jellyfin-Playnite-Bridge/releases), the one for your Jellyfin version: `_jellyfin-10.10.7.zip` (1.0.0.0) for Jellyfin 10.10.7, `_jellyfin-12.x.zip` (2.0.0.0) for Jellyfin 12.0+
-2. Extract the whole ZIP, including all files next to the plugin DLL, into its own folder inside your Jellyfin plugins folder, for example `plugins/Playnite Bridge`
+2. Extract the whole ZIP, including all files next to the plugin DLL, into its own folder inside your Jellyfin plugins folder, for example `plugins/Playnite Bridge`. On a default Windows install that is `C:\ProgramData\Jellyfin\Server\plugins`.
 3. Restart Jellyfin
 4. Continue with [First Setup](#first-setup)
 
@@ -224,9 +182,45 @@ https://raw.githubusercontent.com/chrissix666/Jellyfin-Playnite-Bridge/main/mani
 4. **Playnite Folder:** leave empty to read `%AppData%\Playnite`, or enter the folder.
 5. **Library:** the name of your library, `Games` by default. **Library Id** overrides the name, if you prefer an id.
 6. Save, then run **Sync All** (the Sync button on the General tab, or Dashboard > Scheduled Tasks, category Playnite Bridge).
-7. Reload Jellyfin Web. The games are in your library.
+7. Reload Jellyfin Web. The games are in your library. Playnite may be opened again once the sync is done.
 
 From here on everything else is optional. The defaults already give you tiles, detail pages and start buttons. The rest of this page walks through every tab of the settings.
+
+**Defaults**
+
+This is what is on and what is off while you have changed nothing. Everything here can be changed on its tab.
+
+| Feature | Setting | Default |
+|---|---|---|
+| Videos, Trailers, Special Features | Enable Videos, Enable Trailers, Enable Special Features | On |
+| Steam Special Features | Enable Steam Special Features | Off |
+| Theme Music | Enable Theme Music | Off |
+| Theme Music | Theme Volume | 40 percent |
+| Theme Videos | Enable Theme Videos | Off |
+| Theme Videos | Video Volume | 0 (muted) |
+| Documents | Enable Documents | Off |
+| Wallpapers & Artwork | Enable Wallpapers | Off |
+| Screenshots | Enable Screenshots | On |
+| Soundtrack | Enable Soundtrack | On |
+| Connections | Enable Connections | On |
+| Artwork copies | Mode of every type | Keep |
+| Artwork on game pages | Settings From (Display) | ArtworkPlus while it is installed |
+| Player Artwork | Player Artwork | Off |
+| Player Artwork | Settings From (OSD Artwork) | VideoOSD |
+| Box 3D | Show Box 3D | Off |
+| CharacterArt | Show on Games | Off |
+| Backdrops (Detail View, Library View, Collection View) | the show switch of each | Off |
+| Group Games | Group Games | On |
+| Group Editions | Group Editions | Off |
+| Editions in the Version Dropdown | Show Editions | Off |
+| Dim Uninstalled Games | Dim Uninstalled Games | Off |
+| Second Info Line | Show Last Played, Show Added | Off |
+| Parental Controls | Apply Parental Controls | Off |
+| Remote Start | Remote Start | Administrators Only |
+| Start Buttons | Ticked per store | Open in Playnite, Start via Playnite |
+| Hide Titles | every list | Off |
+| Separate Extras Folder | Separate Extras Folder | Off |
+| Curator | Generate Links | Off |
 
 ---
 
@@ -249,17 +243,17 @@ The General tab holds the basics, the sync, the Curator and the cleanup.
 
 - **Playnite Folder:** where Playnite's data is. Empty reads `%AppData%\Playnite`.
 - **Library** and **Library Id:** which Jellyfin library shows the games
-- **Games Library Icon:** Jellyfin default, Controller, Gamepad, Handheld or Tile, shown in the menu, on the home page, on tiles and in the dashboard
+- **Games Library Icon:** Jellyfin default, Controller, Gamepad, Handheld or Tile, shown in the menu, on the home page, on tiles and in the dashboard. The experimental layout needs Chrome or Edge. The default is Controller.
 - **Show Hidden Games:** shows the games hidden in Playnite like all others
 - **Apply Parental Controls:** see [Parental Controls](#parental-controls)
-- **Dim Uninstalled Games:** darkens the tiles of games that are not installed
+- **Dim Uninstalled Games:** darkens the tiles of games that are not installed. Off by default.
 - **Dim Strength:** how much, in percent
 - **Game Folder:** where the game folders are made
 - **Separate Extras Folder** and **Extras Folder:** reads extras, theme media and the area folders from a folder of its own instead of the game folder. The folder is found by the short number in its name.
 
 **Cleanup**
 
-Folders in the game and extras folders whose game is gone from Playnite. Nothing happens by itself. Select the folders and choose the action:
+Folders in the game and extras folders whose game is gone from Playnite. Nothing happens by itself, except that Sync Metadata removes the empty ones. Select the folders and choose the action:
 
 - **Recycle Bin**
 - **Move Aside**
@@ -270,6 +264,8 @@ Folders larger than the Recycle Bin limit of the drive are deleted permanently.
 ---
 
 ## Library View
+
+Tab: **Library View**.
 
 https://github.com/user-attachments/assets/e1af9279-5556-45e6-a00f-5a46294f569a
 
@@ -289,14 +285,14 @@ How the games look in the library.
 
 The same game from several stores becomes one tile. Open it, and a dropdown offers every version.
 
-**Marker Kind** side by side, three columns of the same library: Off, Icons and Number.
+**Marker Kind** side by side, three columns of the same library: Off, Platform Icons and Number.
 
-<p><a href="images/screenshots/library-marker-kinds.jpg"><img src="images/screenshots/library-marker-kinds.jpg" alt="The library with Marker Kind Off, Icons and Number in three columns" width="900"></a></p>
+<p><a href="images/screenshots/library-marker-kinds.jpg"><img src="images/screenshots/library-marker-kinds.jpg" alt="The library with Marker Kind Off, Platform Icons and Number in three columns" width="900"></a></p>
 
 **Settings**
 
-- **Group Games:** shows the same game from several platforms as one tile. Off lists every version on its own.
-- **Group Editions:** also groups editions such as Remastered or Definitive Edition with the base game
+- **Group Games:** shows the same game from several platforms as one tile. Off lists every version on its own. On by default.
+- **Group Editions:** also groups editions such as Remastered or Definitive Edition with the base game. Off by default. It needs Group Games and **Recognize Editions** (Versions tab).
 - **Marker Kind:** how a tile shows that its game has several versions. Platform Icons, Number or Off.
 - **Marker Position:** the corner of the tile, Top Left, Top Right, Bottom Left or Bottom Right
 - **Show Marker:** Only for Several Versions, or For All Games
@@ -316,7 +312,7 @@ Playnite libraries often hold demos, soundtracks and DLC next to the games. Hide
 - **Hide These Titles:** whole titles, whatever else matches
 - **Never Hide These Titles:** titles that stay visible although a word or a list hides them
 
-Each list has its own switch and its own words, one per line, and a Scenario Test button.
+Each list has its own switch and its own words, one per line, and a Scenario Test button. All lists are off by default. Their default words are: demo; beta, playtest, public test, test server, test branch; soundtrack, ost; dlc, expansion, season pass, pack; prologue, trial.
 
 ### Collections
 
@@ -333,6 +329,8 @@ Backdrops for collections are set on the [Artwork](#display) tab.
 
 ## Detail Pages
 
+Tab: **Detail Pages**.
+
 ### Info Lines and Detail Rows
 
 **Media Info Line**
@@ -341,8 +339,8 @@ The parts of the info line under the title that are shown: Year, Playtime, Age R
 
 **Second Info Line**
 
-- **Show Last Played:** the date the game was last played
-- **Show Added:** the date the game was added to Playnite
+- **Show Last Played:** the date the game was last played. Off by default.
+- **Show Added:** the date the game was added to Playnite. Off by default.
 - **Second Info Line Order:** Last Played then Added, or Added then Last Played
 
 **Detail Rows**
@@ -367,20 +365,20 @@ https://github.com/user-attachments/assets/3edbe65d-cd61-462d-ac26-fab0a0f2f760
 *Also in this clip:* [Artwork on Version Change](#artwork-on-version-change), the 3D case of [ArtworkPlus](https://github.com/chrissix666/Jellyfin-ArtworkPlus) (only the PlayStation version has a different case).
 
 - **Show Other Platforms:** lists the same game from another store in the dropdown
-- **Show Editions:** lists other versions of the game, such as Remastered
-- **Marker Kind**, **Marker Position**, **Show Marker** and **Most Icons** for the cover, like the tile settings above. The cover shows the marker Only When the Dropdown Offers Versions, or Always.
+- **Show Editions:** lists other versions of the game, such as Remastered. Off by default.
+- **Marker Kind**, **Marker Position**, **Show Marker** and **Most Icons** for the cover, like the tile settings above. For the cover, Most Icons also offers Unlimited, which is its default. The cover shows the marker Only When the Dropdown Offers Versions, or Always.
 
 ### Start Buttons
 
 Buttons on the game page open a game in Playnite, start it, or install it.
 
-- **In Playnite:** opens the game's page in Playnite
+- **Open in Playnite:** opens the game's page in Playnite
 - **Start via Playnite** and **Install via Playnite:** Playnite starts an installed game and installs one that is not installed
-- **Direct start** and **Install:** through the store's own program or link, where the store has one
+- **Direct Start** and **Install Direct:** through the store's own program or link, where the store has one
 
-A game that cannot start or install directly does so via Playnite instead.
+A game that cannot start or install directly does so via Playnite instead. By default, Open in Playnite and Start via Playnite are ticked for every store.
 
-Which buttons exist is set per platform in a table. Tick the buttons you want for Steam, Epic, GOG, EA, Ubisoft, Xbox, Battle.net, Amazon, Humble, itch.io, IndieGala, PlayStation, Rockstar, Riot and custom games. A store only offers the buttons it can do: PlayStation games, and Xbox console games, only have Open in Playnite. An installed game shows the start buttons, a not installed game the install buttons, and Open always.
+Which buttons exist is set per platform in a table. Tick the buttons you want for Steam, Epic, GOG, EA, Ubisoft, Xbox, Battle.net, Amazon, Humble, itch.io, IndieGala, PlayStation, Rockstar, Riot, Bethesda, Twitch and custom games. A store only offers the buttons it can do: PlayStation games, and Xbox console games, only have Open in Playnite. An installed game shows the start buttons, a not installed game the install buttons, and Open always.
 
 **On the server PC**
 
@@ -410,9 +408,9 @@ The links Playnite holds for a game are shown on the page.
 
 The Versions tab decides what counts as the same game.
 
-- **Treat Roman Numerals as Equal:** a roman numeral at the end of a title counts as its number, II = 2
-- **Edition Words:** removed from the end of a title when editions are grouped, for example Remastered, Definitive Edition, Game of the Year. One word or phrase per line.
-- **Demo and Test Build Words:** groups demos and test builds below their game, never as the main version
+- **Treat Roman Numerals as Equal:** a roman numeral at the end of a title counts as its number, II = 2. On by default.
+- **Edition Words:** removed from the end of a title when editions are grouped, for example Remastered, Definitive Edition, Game of the Year. One word or phrase per line. **Recognize Editions** switches the list on, and it is on by default.
+- **Demo and Test Build Words:** groups demos and test builds below their game, never as the main version. **Group Demos and Test Builds** switches the list on, and it is off by default.
 - **Never Group These Titles:** keeps these titles apart and never shortens them by edition words
 
 Every word list has a **Scenario Test** button. It shows which of your games a list would catch, before you save.
@@ -422,6 +420,8 @@ Every game stays independent in metadata and artwork, whatever it is grouped wit
 ---
 
 ## Artwork
+
+Tab: **Artwork**, except Artwork on Version Change, which is on the **Detail Pages** tab.
 
 ### Sources
 
@@ -436,21 +436,21 @@ Each artwork type has a source, a file name and a mode.
 | **Thumb** | Off, Steam | landscape, thumb, or your own |
 | **Icon** | Playnite, Steam, in either order, Off | icon, or your own |
 
-These types have no source. They are read from files you put into the game folder: **Square**, **Disc** (disc, cdart, discart), **Clearart**, **CharacterArt**, **Box 3D**, **Box Front**, **Box Back** and **Box Spine**.
+These types have no source. They are read from files you put into the game folder: **Square** (square), **Disc** (disc, cdart, discart), **Clearart** (clearart), **CharacterArt** (characterart, cutout), **Box 3D** (box3d), **Box Front** (boxfront), **Box Back** (boxback) and **Box Spine** (boxspine). Each also takes a name of your own.
 
 Steam pictures are read from the Steam installation on the PC.
 
-Every type has a **mode**:
+Every type that has a source also has a **mode**:
 
 - **Update:** replaces the copy when the source changes and fills what is missing
 - **Keep:** only fills what is missing, never replaces
-- **Nothing:** creates no Bridge image and leaves the files in the game folder as they are
+- **Nothing:** the mode of a type whose Source is Off. It creates no Bridge image and leaves the files in the game folder as they are
 
-Your own file in the game folder always wins over a copy, and Playnite Bridge never changes or deletes it. The mode decides what happens to the copies it makes itself, so it is the setting to check:
+Your own file in the game folder always wins over a copy, and Playnite Bridge never changes or deletes it. The mode decides what happens to the copies it makes itself, so it is the setting to check. The default for every type is **Keep**.
 
 - To stay in sync with Playnite, use **Update**.
 - To import once as a starting point, use **Keep**. Whatever is there is never replaced afterwards.
-- To work with your own artwork independent of Playnite, use **Nothing**, or put your own files into the game folder. **Update** would replace the copies it made when Playnite's picture changes.
+- To work with your own artwork independent of Playnite, set the Source to Off (the mode then reads Nothing), or put your own files into the game folder. **Update** would replace the copies it made when Playnite's picture changes.
 
 Backdrops follow Jellyfin's naming rules, so numbered files work too.
 
@@ -469,7 +469,7 @@ A version with the same picture stays in place and does not redraw. A version wi
 
 ### Display
 
-**Settings From** decides whose options draw the artwork of game pages:
+**Settings From** decides whose options draw the artwork of game pages. The default is ArtworkPlus, while it is installed:
 
 - **Playnite Bridge:** its own options below
 - **ArtworkPlus:** while [ArtworkPlus](https://github.com/chrissix666/Jellyfin-ArtworkPlus) is installed, its own, larger set of options applies. See [Works with ArtworkPlus and VideoOSD Tweaks and Candy](#works-with-artworkplus-and-videoosd-tweaks-and-candy).
@@ -541,12 +541,14 @@ Backdrops on the page of a collection.
 
 ## Extras
 
-A game can come with more than a poster. Everything below is read from the game's folder, or from the Extras Folder if you keep it separate. Playnite Bridge never changes your own files. What it adds itself are the artwork copies of Sync Artwork, the thumbnails and trickplay of Sync Extras, and the files of the [Curator](#curator).
+Tab: **Extras**.
+
+A game can come with more than a poster. An extras area is one of the sections below. Jellyfin's own video type called extras is only one kind of special feature, see [Videos](#videos). Everything below is read from the game's folder, or from the Extras Folder if you keep it separate. Playnite Bridge never changes your own files. What it adds itself are the artwork copies of Sync Artwork, the thumbnails and trickplay of Sync Extras, and the files of the [Curator](#curator).
 
 Each extras area has the same set of display options:
 
 - **Display:** One Row per Slot, Merged, or Adaptive. Merged joins the slots ticked in Merge, and Adaptive does so only while two of them have files.
-- **Keep Slots Together**, **Show Dividers** and **Show Dividers Always** (keeps the divider line between rows even when only one row has content)
+- **Keep Slots Together**, **Show Dividers** and **Show Dividers Always** (shows the divider with the slot's name also when the merged row has only one slot, for Videos one source or type)
 - **Show Title** and **Show Subtext**
 - **Tile Shape:** Landscape, Portrait, Square or Auto
 - **Picture Fit:** Adaptive, Crop or Blur Fill, with a **Crop Limit** in percent for Adaptive
@@ -568,7 +570,19 @@ https://github.com/user-attachments/assets/6ba7f4c5-c0a2-4d92-872f-6eacca0a2466
 **Connections.** A second example: the cast as the characters, with custom pictures.<br>
 *Also in this clip:* [Version Dropdown](#version-dropdown), the 3D case; the [Screenshots](#screenshots), [Videos](#videos) and [Documents](#documents) rows pass by.
 
-Five real examples. Only the id is needed. The name is a fallback for when you have no id, and it can stay empty. The `<order>` line sets the order inside each kind. The comments are free.
+**Settings**
+
+- **Enable Connections:** on by default
+- **Series**, **Related Media** and **Cast & Crew:** each shown as a Separate Row, in the Connections Row, or Off
+- **Names** for the rows, from a short list or your own. Related Media: Related Media, Related, More from the Series. Cast & Crew: Cast & Crew, Characters.
+- **Use Custom Pictures:** the pictures in the game's `.actors` folder
+- **Connections Row:** the Row Name (Connections, Linked, Universe, Related or your own), **Name a Single Group by Its Own Name**, **Show Dividers**, **Show Dividers Always** (also shows the divider for a single group, which needs Name a Single Group by Its Own Name off) and the **Group Order**
+- **Media Order:** collections, movies and TV shows inside the related media
+
+Five real examples. Only the id is needed. The name is a fallback for when you have no id, and it can stay empty. The `<order>` line sets the order inside each kind. The comments are free. Click a title to open an example.
+
+<details>
+<summary>Collection plus movies: LEGO Harry Potter: Years 1-4</summary>
 
 **Collection plus movies:** LEGO Harry Potter: Years 1-4. Only ids, the names stay empty.
 
@@ -608,6 +622,11 @@ Five real examples. Only the id is needed. The name is a fallback for when you h
 </game>
 ```
 
+</details>
+
+<details>
+<summary>One movie, no collection, with cast: Star Trek: Hidden Evil</summary>
+
 **One movie, no collection, with cast:** Star Trek: Hidden Evil. This is done on purpose. The game could also be connected to the Star Trek collection, the Star Trek: The Next Generation collection or the Star Trek: The Next Generation TV show. It is only an example of how you can have it. In this case the game belongs directly to one movie, so the sets and series are left out.
 
 ```xml
@@ -637,6 +656,11 @@ Five real examples. Only the id is needed. The name is a fallback for when you h
 </game>
 ```
 
+</details>
+
+<details>
+<summary>Collection plus TV show: RoboCop: Rogue City</summary>
+
 **Collection plus TV show:** RoboCop: Rogue City
 
 ```xml
@@ -656,6 +680,11 @@ Five real examples. Only the id is needed. The name is a fallback for when you h
     </media>
 </game>
 ```
+
+</details>
+
+<details>
+<summary>Name as the fallback: Bud Spencer &amp; Terence Hill - Slaps And Beans</summary>
 
 **Name as the fallback:** Bud Spencer & Terence Hill - Slaps And Beans. There is no id here, so the collection is found by its name. The actors have no role, so the role stays empty.
 
@@ -680,6 +709,11 @@ Five real examples. Only the id is needed. The name is a fallback for when you h
     </actor>
 </game>
 ```
+
+</details>
+
+<details>
+<summary>Cast only: Beyond: Two Souls</summary>
 
 **Cast only:** Beyond: Two Souls
 
@@ -709,23 +743,17 @@ Five real examples. Only the id is needed. The name is a fallback for when you h
 </game>
 ```
 
+</details>
+
 - **`<media>`** points to a movie (`tmdb` with `moviename`), a series (`tvdb` with `showname`) or a collection (`tmdbset` with `setname`) in your library, by id or, without an id, by name. They show as **Related Media**.
 - **`<actor>`** lists the cast with `name` and `role`. A picture named like the actor, with spaces turned into underscores (`Elliot_Page.jpg`, also `.png`, `.jpeg` or `.webp`), in the game's `.actors` folder replaces the person's own picture. An actor Jellyfin does not know stays in the cast row as a card without a link: name, role and the picture from `.actors`, if there is one.
 - An optional `<order>` inside a block sets the order. Without it the file order counts.
-
-**Settings**
-
-- **Enable Connections**
-- **Series**, **Related Media** and **Cast & Crew:** each shown as a Separate Row, in the Connections Row, or Off
-- **Names** for the rows, from a short list or your own. Related Media: Related Media, Related, More from the Series. Cast & Crew: Cast & Crew, Characters.
-- **Use Custom Pictures:** the pictures in the game's `.actors` folder
-- **Connections Row:** the Row Name (Connections, Linked, Universe, Related or your own), **Name a Single Group by Its Own Name**, **Show Dividers** and the **Group Order**
-- **Media Order:** collections, movies and TV shows inside the related media
 
 ### Documents
 
 Manuals, guides, maps, books and articles, shown as rows that open in Jellyfin's reader (which needs the download right).
 
+- **Enable Documents:** off by default
 - **Folder:** `documents` by default
 - **Slots:** manuals, guides, maps, books, articles, plus five of your own
 - **Flat:** reads only the files directly in the folder as one row
@@ -735,8 +763,9 @@ Manuals, guides, maps, books and articles, shown as rows that open in Jellyfin's
 
 Wallpapers and artwork as rows that open in Jellyfin's viewer.
 
+- **Enable Wallpapers:** off by default
 - **Folder:** `wallpapers` by default
-- **Slots:** wallpapers, fanart, concept, posters, boxart, renders, logos, icons, plus two of your own
+- **Slots:** wallpapers, fanart, concept, posters, boxart, renders, logos, icons, plus two of your own. The first four are on by default, the others are off.
 - **Flat:** reads only the images directly in the folder as one row
 
 ### Screenshots
@@ -748,6 +777,7 @@ https://github.com/user-attachments/assets/35b72322-85b7-4bd1-b915-811e7e8e6fbf
 **Screenshots.** Open a screenshot in the viewer, step to the next, close it.<br>
 *Also in this clip:* [Soundtrack](#soundtrack), the 3D case; the [Videos](#videos) and [Documents](#documents) rows pass by.
 
+- **Enable Screenshots:** on by default
 - **Folder:** `screenshots` by default
 - **Slots:** title, select, gameplay, gameover, highscores, plus five of your own
 - **Flat:** reads only the images directly in the folder as one row
@@ -761,17 +791,17 @@ https://github.com/user-attachments/assets/0e4076a4-6d39-495e-8874-bb845be2fe19
 **Videos.** The intro plays in Jellyfin's own player, with the game's logo over the picture.<br>
 *Also in this clip:* [Documents](#documents) (the Strategy Guide, paged through), [Soundtrack](#soundtrack), [Player Artwork](#player-artwork).
 
-- **Enable Videos:** off leaves out trailers, special features and everything below from game pages
+- **Enable Videos:** on by default. Off leaves out trailers, special features and everything below from game pages
 - **Enable Trailers:** named as Jellyfin names local trailers, in a `trailers` folder or with the `-trailer` ending
 - **Enable Special Features:** named as Jellyfin names extras, from the game folder or the Extras Folder
 - **Trailers of Other Versions** and **Special Features of Other Versions:** add those of the other versions to the shown version's (All Versions) or not (This Version Only)
-- **Enable Steam Special Features:** the videos of the game's Steam store page, played in Jellyfin's player. This asks Steam's public store for the game's AppID. Steam is a row of the Videos table (below).
+- **Enable Steam Special Features:** off by default. The videos of the game's Steam store page, played in Jellyfin's player. This sends the game's AppID to Steam's public store and gets the list of videos back. Steam is a row of the Videos table (below).
 - **Special Features Title:** Special Features, Extras, Bonus Material, Videos or your own
 - **Show Video Icon:** the camera on the cards of special features
 - **Show Trickplay:** the seek bar thumbnails of extra videos that have a trickplay folder next to them
 - **Create Now** and **Clear Trickplay:** Create Now runs Sync Extras, Clear Trickplay deletes every trickplay folder permanently
 
-Special features sort into types and slots: extras, clips, behind the scenes, deleted scenes, interviews, scenes, samples, shorts and featurettes, plus the Steam row and ten slots of your own, each in a folder you name. They all stand in **one table**. Each row can be shown, merged into Jellyfin's Special Features row, or get a row of its own with its own label. The Steam row's label can be Steam Special Features, Steam Videos, Steam Trailers or your own. The arrows set the order. mkv files are accepted.
+Special features sort into types and slots: extras, clips, behind the scenes, deleted scenes, interviews, scenes, samples, shorts and featurettes, plus the Steam row and ten slots of your own, each in a folder you name. They all stand in **one table**. Each row can be shown, merged into Jellyfin's Special Features row, or get a row of its own with its own label. The Steam row's label can be Steam Special Features, Steam Videos, Steam Trailers or your own. The arrows set the order. Video files in mp4, m4v, webm, mov and mkv format are read.
 
 A custom thumbnail is an image named like the video, `name.*` or `name-poster.*`, next to it. Without one, Sync Extras makes one.
 
@@ -784,14 +814,15 @@ https://github.com/user-attachments/assets/59785662-c727-4fa7-890f-31e838b20462
 **Theme Videos.** The game's theme video as the page backdrop.<br>
 *Also in this clip:* the 3D case, the [Screenshots](#screenshots) and [Videos](#videos) rows scrolled sideways, a [Documents](#documents) card, [Soundtrack](#soundtrack), [Theme Music](#theme-music).
 
-- **Enable Theme Videos**
+- **Enable Theme Videos:** off by default
 - **Sources:** theme videos, trailers and special features, ticked and ordered with the arrows
 - **When Several Sources Are On:** First Available Only, or All Together
 - **Play Mode:** Play First Only, Play All in Order, Play All Shuffled
+- **Keep Sources Together:** with All Together and Play All Shuffled it shuffles inside each source and keeps the sources in order
 - **Version Fallback:** takes another version's theme videos when the shown version has none
 - **Loop Theme Videos**
 - **On Version Switch:** Look for New Theme, or Keep Playing
-- **Video Volume:** 0 is muted, and any sound pauses the theme music
+- **Video Volume:** 0 is muted, and any sound pauses the theme music. The default is 0, so theme videos stay silent until you raise it.
 - **Delayed Start** in seconds, optionally before every video
 - **Start Position:** From Beginning or Random Timestamp, with **Random Start Min** and **Max** in percent of the length
 
@@ -799,12 +830,12 @@ https://github.com/user-attachments/assets/59785662-c727-4fa7-890f-31e838b20462
 
 Music that plays on a game page.
 
-- **Enable Theme Music**
+- **Enable Theme Music:** off by default
 - **Version Fallback**
 - **Play Mode:** Play First Only, Play One at Random, Play All in Order, Play All Shuffled
 - **Loop Theme Music**
 - **On Version Switch:** Look for New Theme, or Keep Playing
-- **Theme Volume**
+- **Theme Volume:** 40 percent by default
 - **Delayed Start**, optionally before every song
 - **Start Position:** From Beginning or Random Timestamp, with **Random Start Min** and **Max** in percent of the length
 - **Fade In** and **Fade Out** in seconds, optionally at every song
@@ -818,7 +849,7 @@ https://github.com/user-attachments/assets/af956225-707f-4de9-ba56-2d123db08c12
 **Soundtrack.** The album opens into its tracks, scrolled sideways.<br>
 *Also in this clip:* the 3D case with its disc and the double-click reset, [Theme Music](#theme-music).
 
-- **Enable Soundtrack**
+- **Enable Soundtrack:** on by default
 - **Soundtrack Title:** Soundtrack, Music, Original Soundtrack or your own
 - **Soundtrack Folder:** `soundtrack` by default, holding the audio files and the cover
 - **Soundtrack of Other Versions:** All Versions or This Version Only
@@ -828,37 +859,37 @@ The tracks are sorted by disc, then by track number.
 
 ### Player Artwork
 
-While a trailer or extra video plays, the player can show the game's artwork over the video. Layers: logo, clearart, disc, poster, thumb, banner and backdrops, each with its own position, offsets, maximum size and layer order.
+While a trailer or extra video plays, the player can show the game's artwork over the video. Layers, among them: logo, clearart, disc, poster, thumb, banner and backdrops, and also CharacterArt, the box pictures, square and icon, each with its own position, offsets, maximum size and layer order.
 
 **Settings From** decides whose values draw it: **Playnite Bridge** or **VideoOSD**. With VideoOSD, the Artwork addon of [VideoOSD Tweaks and Candy](https://github.com/chrissix666/Jellyfin-VideoOSD-Tweaks-Candy) draws the player artwork.
 
 ### Files and Folders
 
-Every game has a folder of its own, and the files that make up its page sit in it: artwork, a `game.nfo` for the Connections, links, and the extras (documents, wallpapers, screenshots, videos, soundtrack, theme music and theme videos). The extras can live in the same folder, **merged**, or in a folder of their own, **separated**. **Separate Extras Folder** on the General tab decides, and the extras folder is found by the short number in its name.
+Every game has a folder of its own, and the files that make up its page sit in it: artwork, a `game.nfo` for the Connections, links, and the extras (documents, wallpapers, screenshots, videos, soundtrack, theme music and theme videos). The extras can live inside the game folder or in a folder of their own. **Separate Extras Folder** on the General tab decides, and the extras folder is found by the short number in its name.
 
 **Everything is optional, and most names are your choice.** The file names of the artwork, the folder names of the extras areas and their slots, the label of every slot, the name of the Links folder and the names of the shortcuts are defaults that you can change in the settings. Two things are fixed: the short number in square brackets in the name of a game folder, and the file name `game.nfo`. Every file and every folder is optional: a page shows a row only for what it finds.
 
-**Separated**
+**Extras in their own folder**
 
-The metadata folder of a game, with the artwork and the data:
+The game folder, with the artwork and the data:
 
-<p><img src="images/screenshots/explorer-metadata-folder.png" alt="The metadata folder of Max Payne 3 in Explorer" width="720"></p>
+<p><a href="images/screenshots/explorer-metadata-folder.png"><img src="images/screenshots/explorer-metadata-folder.png" alt="The game folder of Max Payne 3 in Explorer" width="720"></a></p>
 
 The extras folder of the same game. The two shortcuts (`extras` and `metadata`) are made by the [Curator](#curator) and lead from one folder to the other:
 
-<p><img src="images/screenshots/explorer-extras-folder.png" alt="The extras folder of Max Payne 3 in Explorer" width="720"></p>
+<p><a href="images/screenshots/explorer-extras-folder.png"><img src="images/screenshots/explorer-extras-folder.png" alt="The extras folder of Max Payne 3 in Explorer" width="720"></a></p>
 
-A made-up game with everything Playnite Bridge reads. Every name is a default. Click the picture to enlarge it.
+A made-up game with everything Playnite Bridge reads. Every name is a default.
 
-<p><a href="images/charts/file-tree-separated.png"><img src="images/charts/file-tree-separated.png" alt="Example metadata and extras folders, separated" width="900"></a></p>
+<p><a href="images/charts/file-tree-separated.png"><img src="images/charts/file-tree-separated.png" alt="Example game folder and extras folder, the extras in their own folder" width="900"></a></p>
 
-**Merged**
+**Extras in the game folder**
 
 With Separate Extras Folder off, the extras folders sit next to the artwork in the one game folder:
 
-A made-up game with the same content. Every name is a default. Click the picture to enlarge it.
+A made-up game with the same content. Every name is a default.
 
-<p><a href="images/charts/file-tree-merged.png"><img src="images/charts/file-tree-merged.png" alt="Example game folder with the extras merged into it" width="900"></a></p>
+<p><a href="images/charts/file-tree-merged.png"><img src="images/charts/file-tree-merged.png" alt="Example game folder with the extras inside it" width="900"></a></p>
 
 ---
 
@@ -869,7 +900,7 @@ Opening a game's link in Playnite is easy. Opening it from the file manager is n
 - **Generate Links** (General tab): puts one `.url` file per link of each game in a folder you can open in the file manager. **Links Folder** names it, **Where** puts it in the game folder, the extras folder or both, **Links on Every Sync** refreshes it with every sync.
 - **Shortcuts:** a shortcut in each game folder that opens its extras folder, and one in each extras folder that opens its game folder. Both names can be changed. **Shortcuts on Every Sync** refreshes them.
 
-**Update** writes and refreshes the files now, and **Delete All** removes only those made by the Curator.
+**Update** (links) and **Generate** (shortcuts) write and refresh the files now, and **Delete All** removes only those made by the Curator.
 
 The Curator only touches the files and shortcuts it lists as its own.
 
@@ -927,13 +958,24 @@ The General tab also includes a code-based backup system. **Generate** creates a
 
 ## Settings Not Applying?
 
-Every once in a while, a saved setting doesn't seem to take effect right away, even after saving and reloading. To be explicit about this: **this is not a bug in Playnite Bridge**, it's normal browser caching behavior. Your browser can hang onto an old cached copy of the page or script instead of fetching the new one, and this same thing can happen with other Jellyfin plugins and addons too, not just this one; it's just how browsers work, not something specific to this plugin.
+Every once in a while, a saved setting doesn't seem to take effect right away, even after saving and reloading. This is not a bug in Playnite Bridge, it's normal browser caching: your browser can hang onto an old cached copy of the page or script instead of fetching the new one. The same thing can happen with other Jellyfin plugins too.
 
-If that happens: open your browser's DevTools (right-click anywhere, **Inspect**), go to the **Network** tab, and check **Disable cache**. Leave DevTools open, don't close it, then refresh the page and open the plugin settings again. With DevTools open and that box checked, the browser is forced to fetch everything fresh instead of reusing anything cached.
+If that happens: open your browser's DevTools (right-click anywhere, **Inspect**), go to the **Network** tab and check **Disable cache**. Leave DevTools open, then refresh the page and open the plugin settings again. With DevTools open and that box checked, the browser fetches everything fresh instead of reusing anything cached.
 
 **Fixing settings that aren't applying: disable cache workaround**
 
 <img src="https://raw.githubusercontent.com/chrissix666/Jellyfin-Cinema-Project/main/screenshots/settings-cache-workaround.png" width="700" alt="Settings not applying, disable cache workaround">
+
+---
+
+## Nothing shows up?
+
+- **The Games library is empty.** The library must be of the type Movies and must hold no media of its own, otherwise it is not used, see [First Setup](#first-setup). Close Playnite, run **Sync All** and reload Jellyfin Web.
+- **The sync says nothing was copied.** Playnite is still running. A sync only copies while Playnite is closed, see [Sync](#sync).
+- **The sync cannot find Playnite's data.** Check **Playnite Folder**. It must be a local path with a drive letter, and the account that runs Jellyfin must be allowed to read it, see [Requirements](#requirements).
+- **The games are there, but the version dropdown, the start buttons and the extras are missing.** Those are drawn by a script in Jellyfin Web, which reaches the browser through the [File Transformation Plugin](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation). Install it, restart Jellyfin and reload the page. Apps that do not load the server's Jellyfin Web page do not show them, see [Limits](#limits).
+- **A game changed in Playnite looks the same in Jellyfin.** Playnite Bridge does not watch Playnite. Run a sync, see [Sync](#sync).
+- **A saved setting does not seem to apply.** See [Settings Not Applying?](#settings-not-applying).
 
 ---
 
@@ -952,6 +994,38 @@ If that happens: open your browser's DevTools (right-click anywhere, **Inspect**
 
 ---
 
+## Under the Hood
+
+### Architecture
+
+Playnite Bridge is a native Jellyfin plugin with three layers.
+
+The core is written in **C#** and runs server-side. It reads a copy of Playnite's database, answers Jellyfin's requests for the Games library with virtual entries (tiles, lists, filters, detail data, images), and stores all settings in the Jellyfin backend.
+
+On top of that, a **JavaScript** script draws everything the game pages add in the browser: the version dropdown, the version marker on the cover, the start buttons, the extras rows, the theme music and theme videos.
+
+The script is added to Jellyfin Web through the File Transformation plugin.
+
+### The Copy of Playnite's Data
+
+Playnite keeps its library in database files that Playnite itself has open while it runs. So Playnite Bridge does not read them in place. A **sync** copies the files it needs into the plugin's own data folder, and every request is answered from that copy.
+
+- A sync only runs while **Playnite is closed**. If Playnite is running, nothing is copied and the sync says so.
+- Exactly one copy exists. Every sync overwrites it.
+- The copy is not part of Jellyfin's backup. It can always be made again from Playnite.
+
+Games you add, change or remove in Playnite show up in Jellyfin after the next sync.
+
+### Game Folders
+
+Every game gets a folder of its own, made by Sync Metadata. It is named after the game's title and ends with a short number in square brackets, for example `Half-Life 2 [1a2b3c4d]`. That number is how the plugin finds the folder, so it must stay in the name. The title in front can change; the plugin finds the folder by the number.
+
+The folders are created in a folder named `Games` inside Jellyfin's metadata folder. The **Game Folder** setting changes where.
+
+Your own files go into the game's folder: artwork, extras, trailers, documents, screenshots, a soundtrack, theme music. Each game and each version has its own folder, so each is independent.
+
+---
+
 ## Developed For & Tested On
 
 - Designed and written for Jellyfin Web 10.10.7 and 12.0+
@@ -965,6 +1039,14 @@ Other versions may work but are not tested and could lead to unexpected behavior
 ## Gallery
 
 Pages of single games. Click a picture to see it in full size.
+
+**Every feature of a game page marked (Half-Life 2, rows merged)**
+
+<p><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="A game page with every feature marked, rows merged and Connections in one row" width="900"></a></p>
+
+**Every slot and group as a row of its own (Star Trek: Hidden Evil)**
+
+<p><a href="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg"><img src="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg" alt="The same game page with every slot and every Connections group as a row of its own" width="900"></a></p>
 
 **Three.js Case, opened, with its disc**
 
@@ -989,6 +1071,20 @@ Pages of single games. Click a picture to see it in full size.
 **The soundtrack, opened into its tracks**
 
 <p><a href="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg"><img src="images/screenshots/star-trek-hidden-evil-soundtrack-open.jpg" alt="The soundtrack, opened into its tracks" width="900"></a></p>
+
+---
+
+## My other plugins
+
+Please also have a look at my other plugins:
+
+- [ArtworkPlus](https://github.com/chrissix666/Jellyfin-ArtworkPlus): shows the artwork Jellyfin leaves unused
+- [Cinema Project](https://github.com/chrissix666/Jellyfin-Cinema-Project): a virtual cinema environment based on three.js that gives your movies an ambient feel
+- [VideoOSD Tweaks and Candy](https://github.com/chrissix666/Jellyfin-VideoOSD-Tweaks-Candy): puts you in full control of the Jellyfin video player OSD
+- [Destroy](https://github.com/chrissix666/Jellyfin-Destroy): turns the Jellyfin page you are looking at into a game level
+- [VisoMaster Bridge](https://github.com/chrissix666/Jellyfin-VisoMaster-Bridge): swaps faces in the film you are watching, with [VisoMaster Fusion](https://github.com/VisoMasterFusion/VisoMaster-Fusion)
+- [Globe](https://github.com/chrissix666/Jellyfin-Globe): your Jellyfin libraries as a 3D globe
+- [Essentials](https://github.com/chrissix666/Jellyfin-Essentials): eight Jellyfin Web additions in one plugin
 
 ---
 
