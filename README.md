@@ -8,10 +8,6 @@
 
 ---
 
-**Playnite Bridge shows your Playnite library in Jellyfin. Every game from every store, as a poster tile in a library of its own, with a detail page, versions, extras, theme music and a start button, and without adding a single entry to Jellyfin's database.**
-
----
-
 **Alpha.** Playnite Bridge is an early public version. It works, but expect rough edges, and settings or behaviour may still change. Feedback and bug reports are very welcome.
 
 ---
@@ -36,6 +32,10 @@ Please also have a look at my other plugins:
 
 - [What This Is](#what-this-is)
 - [What This Is Not](#what-this-is-not)
+- [Under the Hood](#under-the-hood)
+  - [Architecture](#architecture)
+  - [The Copy of Playnite's Data](#the-copy-of-playnites-data)
+  - [Game Folders](#game-folders)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [First Setup](#first-setup)
@@ -74,15 +74,15 @@ Please also have a look at my other plugins:
 - [Settings Not Applying?](#settings-not-applying)
 - [Nothing shows up?](#nothing-shows-up)
 - [Limits](#limits)
-- [Under the Hood](#under-the-hood)
-  - [Architecture](#architecture)
-  - [The Copy of Playnite's Data](#the-copy-of-playnites-data)
-  - [Game Folders](#game-folders)
 - [Developed For & Tested On](#developed-for--tested-on)
 - [Gallery](#gallery)
 - [Credits](#credits)
 - [License](#license)
 
+
+---
+
+**Playnite Bridge shows your Playnite library in Jellyfin. Every game from every store, as a poster tile in a library of its own, with a detail page, versions, extras, theme music and a start button, and without adding a single entry to Jellyfin's database.**
 
 ---
 
@@ -134,6 +134,38 @@ It does not download metadata or artwork from the web into your library. The one
 It does not fill Jellyfin's database. The games exist only as virtual entries in the library you chose. Nothing is imported, scanned or scraped by Jellyfin.
 
 It does not change Playnite's data. Playnite's folder is only ever read.
+
+---
+
+## Under the Hood
+
+### Architecture
+
+Playnite Bridge is a native Jellyfin plugin with three layers.
+
+The core is written in **C#** and runs server-side. It reads a copy of Playnite's database, answers Jellyfin's requests for the Games library with virtual entries (tiles, lists, filters, detail data, images), and stores all settings in the Jellyfin backend.
+
+On top of that, a **JavaScript** script draws everything the game pages add in the browser: the version dropdown, the version marker on the cover, the start buttons, the extras rows, the theme music and theme videos.
+
+The script is added to Jellyfin Web through the File Transformation plugin.
+
+### The Copy of Playnite's Data
+
+Playnite keeps its library in database files that Playnite itself has open while it runs. So Playnite Bridge does not read them in place. A **sync** copies the files it needs into the plugin's own data folder, and every request is answered from that copy.
+
+- A sync only runs while **Playnite is closed**. If Playnite is running, nothing is copied and the sync says so.
+- Exactly one copy exists. Every sync overwrites it.
+- The copy is not part of Jellyfin's backup. It can always be made again from Playnite.
+
+Games you add, change or remove in Playnite show up in Jellyfin after the next sync.
+
+### Game Folders
+
+Every game gets a folder of its own, made by Sync Metadata. It is named after the game's title and ends with a short number in square brackets, for example `Half-Life 2 [1a2b3c4d]`. That number is how the plugin finds the folder, so it must stay in the name. The title in front can change; the plugin finds the folder by the number.
+
+The folders are created in a folder named `Games` inside Jellyfin's metadata folder. The **Game Folder** setting changes where.
+
+Your own files go into the game's folder: artwork, extras, trailers, documents, screenshots, a soundtrack, theme music. Each game and each version has its own folder, so each is independent.
 
 ---
 
@@ -579,15 +611,6 @@ https://github.com/user-attachments/assets/6ba7f4c5-c0a2-4d92-872f-6eacca0a2466
 **Connections.** A second example: the cast as the characters, with custom pictures.<br>
 *Also in this clip:* [Version Dropdown](#version-dropdown), the 3D case; the [Screenshots](#screenshots), [Videos](#videos) and [Documents](#documents) rows pass by.
 
-**Settings**
-
-- **Enable Connections:** on by default
-- **Series**, **Related Media** and **Cast & Crew:** each shown as a Separate Row, in the Connections Row, or Off
-- **Names** for the rows, from a short list or your own. Related Media: Related Media, Related, More from the Series. Cast & Crew: Cast & Crew, Characters.
-- **Use Custom Pictures:** the pictures in the game's `.actors` folder
-- **Connections Row:** the Row Name (Connections, Linked, Universe, Related or your own), **Name a Single Group by Its Own Name**, **Show Dividers**, **Show Dividers Always** (also shows the divider for a single group, which needs Name a Single Group by Its Own Name off) and the **Group Order**
-- **Media Order:** collections, movies and TV shows inside the related media
-
 Five real examples. Only the id is needed. The name is a fallback for when you have no id, and it can stay empty. The `<order>` line sets the order inside each kind. The comments are free. Click a title to open an example.
 
 <details>
@@ -757,6 +780,15 @@ Five real examples. Only the id is needed. The name is a fallback for when you h
 - **`<media>`** points to a movie (`tmdb` with `moviename`), a series (`tvdb` with `showname`) or a collection (`tmdbset` with `setname`) in your library, by id or, without an id, by name. They show as **Related Media**.
 - **`<actor>`** lists the cast with `name` and `role`. A picture named like the actor, with spaces turned into underscores (`Elliot_Page.jpg`, also `.png`, `.jpeg` or `.webp`), in the game's `.actors` folder replaces the person's own picture. An actor Jellyfin does not know stays in the cast row as a card without a link: name, role and the picture from `.actors`, if there is one.
 - An optional `<order>` inside a block sets the order. Without it the file order counts.
+
+**Settings**
+
+- **Enable Connections:** on by default
+- **Series**, **Related Media** and **Cast & Crew:** each shown as a Separate Row, in the Connections Row, or Off
+- **Names** for the rows, from a short list or your own. Related Media: Related Media, Related, More from the Series. Cast & Crew: Cast & Crew, Characters.
+- **Use Custom Pictures:** the pictures in the game's `.actors` folder
+- **Connections Row:** the Row Name (Connections, Linked, Universe, Related or your own), **Name a Single Group by Its Own Name**, **Show Dividers**, **Show Dividers Always** (also shows the divider for a single group, which needs Name a Single Group by Its Own Name off) and the **Group Order**
+- **Media Order:** collections, movies and TV shows inside the related media
 
 ### Documents
 
@@ -1000,38 +1032,6 @@ If that happens: open your browser's DevTools (right-click anywhere, **Inspect**
 - **Steam Special Features ask Steam's store over the internet.** Everything else works offline. The Steam artwork sources need Steam installed on the PC.
 - **The copy of Playnite's data is not part of Jellyfin's backup.**
 - **Windows.** The Curator's shortcuts and the programs behind direct start are Windows features.
-
----
-
-## Under the Hood
-
-### Architecture
-
-Playnite Bridge is a native Jellyfin plugin with three layers.
-
-The core is written in **C#** and runs server-side. It reads a copy of Playnite's database, answers Jellyfin's requests for the Games library with virtual entries (tiles, lists, filters, detail data, images), and stores all settings in the Jellyfin backend.
-
-On top of that, a **JavaScript** script draws everything the game pages add in the browser: the version dropdown, the version marker on the cover, the start buttons, the extras rows, the theme music and theme videos.
-
-The script is added to Jellyfin Web through the File Transformation plugin.
-
-### The Copy of Playnite's Data
-
-Playnite keeps its library in database files that Playnite itself has open while it runs. So Playnite Bridge does not read them in place. A **sync** copies the files it needs into the plugin's own data folder, and every request is answered from that copy.
-
-- A sync only runs while **Playnite is closed**. If Playnite is running, nothing is copied and the sync says so.
-- Exactly one copy exists. Every sync overwrites it.
-- The copy is not part of Jellyfin's backup. It can always be made again from Playnite.
-
-Games you add, change or remove in Playnite show up in Jellyfin after the next sync.
-
-### Game Folders
-
-Every game gets a folder of its own, made by Sync Metadata. It is named after the game's title and ends with a short number in square brackets, for example `Half-Life 2 [1a2b3c4d]`. That number is how the plugin finds the folder, so it must stay in the name. The title in front can change; the plugin finds the folder by the number.
-
-The folders are created in a folder named `Games` inside Jellyfin's metadata folder. The **Game Folder** setting changes where.
-
-Your own files go into the game's folder: artwork, extras, trailers, documents, screenshots, a soundtrack, theme music. Each game and each version has its own folder, so each is independent.
 
 ---
 
