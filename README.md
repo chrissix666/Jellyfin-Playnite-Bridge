@@ -86,11 +86,15 @@ Please also have a look at my other plugins:
 
 **What a game page can look like.** Nearly everything on it can be switched on, off, renamed, reordered and merged. Click a picture to see it in full size.
 
-**Rows merged, Connections in one row.** Every feature of the page is marked.
+### Consolidated
+
+Rows merged, Connections in one row. Every feature of the page is marked.
 
 <p><a href="images/screenshots/half-life-2-annotated.jpg"><img src="images/screenshots/half-life-2-annotated.jpg" alt="A game page with every feature marked, rows merged and Connections in one row" width="900"></a></p>
 
-**The same page with every slot and every Connections group as a row of its own,** without dividers. Display, Row Order and the Connections settings decide which of the two you get.
+### Separated
+
+Every slot and every Connections group as a row of its own, without dividers. Display, Row Order and the Connections settings decide which of the two you get.
 
 <p><a href="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg"><img src="images/screenshots/star-trek-hidden-evil-all-rows-separate.jpg" alt="The same game page with every slot and every Connections group as a row of its own" width="900"></a></p>
 
