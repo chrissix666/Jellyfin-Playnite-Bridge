@@ -169,8 +169,9 @@ public static class IndexHtmlCallback
             .Append(".pbBoxCard .cardPadder *{visibility:hidden !important}")
             .Append(".pbBoxCard .blurhash-canvas{display:none !important}")
             .Append(".pbBoxCard .cardImageContainer{background-color:transparent !important;background-size:contain !important;background-position:center bottom !important;background-repeat:no-repeat !important;animation:none !important}")
-            // Jellyfin's lazy loader hides a picture (opacity 0) until it has loaded again, also when the page comes back from its view cache with the picture still set: no hiding for the Box 3D card.
-            .Append(".pbBoxCard .cardImageContainer.lazy-hidden{opacity:1 !important}")
+            // Jellyfin's lazy loader hides a picture (opacity 0) until it has loaded again, also when the page comes back from its view cache with the picture still set: no hiding for the Box 3D card
+            // whose picture is set. A card without its picture yet stays hidden (shown, it blinked empty for ~200 ms on every page entry, 2026-11-21).
+            .Append(".pbBoxCard .cardImageContainer.lazy-hidden[style*=\"tag=pbbox-\"]{opacity:1 !important}")
             .Append(".pbBoxCard .cardImageContainer .pbVersionMarker{display:none !important}");
         if (draw.SizePercent != 100 && draw.SizePercent > 0)
         {
