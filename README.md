@@ -96,6 +96,10 @@ Please also have a look at my other plugins:
 
 **Display** of each extras area, the Connections settings and **Show Dividers** decide which of the two you get. **Row Order** only sets the order of the rows.
 
+**Another consolidated example: Half-Life 2.**
+
+<p><a href="images/screenshots/half-life-2-consolidated.jpg"><img src="images/screenshots/half-life-2-consolidated.jpg" alt="Consolidated, another example: the game page of Half-Life 2 with every feature marked, rows merged and Connections in one row" width="900"></a></p>
+
 ---
 
 ## What This Is
